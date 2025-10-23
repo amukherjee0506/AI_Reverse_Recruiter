@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Viewer - LinkedIn Jobs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --secondary-gradient: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+            --success-gradient: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+            --warning-gradient: linear-gradient(135deg, #5a4a2a 0%, #3d2f1a 100%);
+            --dark-gradient: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            --glass-bg: rgba(13, 17, 23, 0.8);
+            --glass-border: rgba(33, 38, 45, 0.6);
+            --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.6);
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --text-light: #f0f6fc;
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-orange: #d29922;
+            --accent-red: #f85149;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text-primary);
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(88, 166, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(63, 185, 80, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(210, 153, 34, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-10px) translateY(-5px); }
+            50% { transform: translateX(5px) translateY(-10px); }
+            75% { transform: translateX(-5px) translateY(5px); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            box-shadow: var(--shadow-heavy);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            animation: containerSlideIn 0.8s ease-out;
+        }
+        
+        @keyframes containerSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        
+        .controls {
+            padding: 30px 25px;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            position: relative;
+        }
+        
+        .controls::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--primary-gradient);
+            opacity: 0.3;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn-warning {
+            background: var(--warning-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 16px 20px;
+            border: 2px solid var(--glass-border);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--bg-tertiary);
+            backdrop-filter: blur(10px);
+            position: relative;
+            color: var(--text-primary);
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .search-box::placeholder {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        
+        .jobs-container {
+            padding: 30px 25px;
+            background: var(--bg-primary);
+        }
+        
+        .job-card {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--success-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .job-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border-color: var(--accent-blue);
+        }
+        
+        .job-card:nth-child(even) {
+            animation: slideInRight 0.6s ease-out;
+        }
+        
+        .job-card:nth-child(odd) {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .job-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            flex: 1;
+            min-width: 200px;
+            line-height: 1.3;
+        }
+        
+        .job-site {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            flex: 1;
+            min-width: 200px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .job-location {
+            font-size: 1em;
+            font-weight: 500;
+            color: var(--accent-green);
+            margin-bottom: 8px;
+            background: rgba(63, 185, 80, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 1px solid rgba(63, 185, 80, 0.2);
+        }
+        
+        .job-url {
+            font-size: 0.9em;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 8px;
+            word-break: break-all;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background: rgba(88, 166, 255, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 1px solid rgba(88, 166, 255, 0.2);
+        }
+        
+        .job-date {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            font-weight: 500;
+            background: rgba(139, 148, 158, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 1px solid rgba(139, 148, 158, 0.2);
+        }
+        
+        .job-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        
+        .job-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .job-detail-row {
+            display: flex;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .job-detail-label {
+            font-weight: 600;
+            color: #495057;
+            min-width: 120px;
+            margin-right: 10px;
+        }
+        
+        .job-detail-value {
+            color: #6c757d;
+            flex: 1;
+        }
+        
+        .no-jobs {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .no-jobs h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            margin: 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .alert-info {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+        
+        .alert-warning {
+            background: rgba(210, 153, 34, 0.1);
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .job-header {
+                flex-direction: column;
+            }
+            
+            .job-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if message %}
+        <div class="alert alert-info">
+            {{ message }}
+        </div>
+        {% endif %}
+        
+        {% if jobs %}
+        
+        <div class="controls">
+            <input type="text" id="searchBox" class="search-box" placeholder="🔍 Search jobs by title, site, location, URL, or date...">
+            <button onclick="openAllJobs()" class="btn btn-success">
+                <i class="fas fa-external-link-alt"></i>
+                Open All Jobs
+            </button>
+            <button onclick="refreshData()" class="btn btn-primary">
+                <i class="fas fa-sync-alt"></i>
+                Refresh Data
+            </button>
+            <button onclick="exportCSV()" class="btn btn-warning">
+                <i class="fas fa-download"></i>
+                Export CSV
+            </button>
+        </div>
+        
+        <div class="jobs-container" id="jobsContainer">
+            {% for job in jobs %}
+            <div class="job-card" data-index="{{ loop.index0 }}">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">{{ job.get('title', 'No Title') }}</div>
+                        <div class="job-site">{{ job.get('site_name', 'LinkedIn') }}</div>
+                        <div class="job-location">{{ job.get('location', 'Location Unknown') }}</div>
+                        <div class="job-url">{{ job.get('job_url', job.get('url', 'No URL')) }}</div>
+                        <div class="job-date">{{ job.get('date_posted', job.get('posted_date', 'Date Unknown')) }}</div>
+                    </div>
+                    <div class="job-actions">
+                        <button onclick="openJob({{ loop.index0 }})" class="btn btn-primary btn-sm">
+                            <i class="fas fa-external-link-alt"></i>
+                            Open Job
+                        </button>
+                        <button onclick="copyJobInfo({{ loop.index0 }})" class="btn btn-warning btn-sm">
+                            <i class="fas fa-copy"></i>
+                            Copy URL
+                        </button>
+                        <button onclick="markApplied({{ loop.index0 }})" class="btn btn-success btn-sm">
+                            <i class="fas fa-check"></i>
+                            Mark Applied
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-jobs">
+            <i class="fas fa-search" style="font-size: 4em; color: #bdc3c7; margin-bottom: 20px;"></i>
+            <h3>No Jobs Found</h3>
+            <p>Run the job scraper first to populate the database.</p>
+            <button onclick="refreshData()" class="btn btn-primary">
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Enhanced search functionality with smooth animations
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const jobCards = document.querySelectorAll('.job-card');
+            
+            jobCards.forEach((card, index) => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.style.animation = `slideInLeft 0.5s ease-out ${index * 0.1}s both`;
+                } else {
+                    card.style.animation = 'fadeOut 0.3s ease-out both';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+        
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: scale(1); }
+                to { opacity: 0; transform: scale(0.95); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Open a specific job with enhanced feedback
+        function openJob(index) {
+            const button = event.target.closest('button');
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening...';
+            button.disabled = true;
+            
+            fetch(`/open_job/${index}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        showNotification('Error: ' + data.error, 'error');
+                    } else {
+                        showNotification('Opening job in browser...', 'success');
+                        console.log('Opening job:', data.url);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showNotification('Error opening job', 'error');
+                })
+                .finally(() => {
+                    // Restore button state
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                    }, 1000);
+                });
+        }
+        
+        // Open all jobs
+        function openAllJobs() {
+            if (confirm('This will open all job URLs in your browser. Continue?')) {
+                fetch('/open_all')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            alert('Error: ' + data.error);
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error opening jobs');
+                    });
+            }
+        }
+        
+        // Copy job URL to clipboard with enhanced feedback
+        function copyJobInfo(index) {
+            const jobCard = document.querySelector(`[data-index="${index}"]`);
+            const urlElement = jobCard.querySelector('.job-url');
+            const jobUrl = urlElement.textContent.trim();
+            
+            navigator.clipboard.writeText(jobUrl).then(() => {
+                showNotification('Job URL copied to clipboard!', 'success');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                showNotification('Failed to copy job URL', 'error');
+            });
+        }
+        
+        // Mark job as applied
+        function markApplied(index) {
+            const button = event.target.closest('button');
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Marking...';
+            button.disabled = true;
+            
+            fetch(`/mark_applied/${index}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showNotification('Error: ' + data.error, 'error');
+                } else {
+                    showNotification('Job marked as applied!', 'success');
+                    // Hide the job card with animation
+                    const jobCard = document.querySelector(`[data-index="${index}"]`);
+                    jobCard.style.animation = 'fadeOut 0.5s ease-out both';
+                    setTimeout(() => {
+                        jobCard.style.display = 'none';
+                    }, 500);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Error marking job as applied', 'error');
+            })
+            .finally(() => {
+                // Restore button state
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }, 1000);
+            });
+        }
+        
+        // Enhanced notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Add notification styles
+            const notificationStyle = document.createElement('style');
+            notificationStyle.textContent = `
+                .notification {
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 20px;
+                    border-radius: 12px;
+                    color: white;
+                    font-weight: 500;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    z-index: 1000;
+                    animation: slideInRight 0.3s ease-out;
+                    backdrop-filter: blur(10px);
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                }
+                .notification-success {
+                    background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+                    border: 1px solid var(--accent-green);
+                }
+                .notification-error {
+                    background: linear-gradient(135deg, #5a2a2a 0%, #3d1a1a 100%);
+                    border: 1px solid var(--accent-red);
+                }
+                .notification-info {
+                    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                    border: 1px solid var(--accent-blue);
+                }
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(notificationStyle);
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease-out reverse';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Refresh data
+        function refreshData() {
+            window.location.reload();
+        }
+        
+        // Export CSV (placeholder)
+        function exportCSV() {
+            alert('CSV export functionality would be implemented here');
+        }
+    </script>
+</body>
+</html>
