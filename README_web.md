@@ -1,138 +1,85 @@
-# Job Viewer Web App
+# AI Job Search
 
-A beautiful web interface to view and manage your scraped LinkedIn jobs.
+Upload your resume (PDF or DOCX), and this app uses Claude to figure out what roles, skills, and location to search for — then scrapes LinkedIn, Indeed, Glassdoor, ZipRecruiter, and Google Jobs (via [jobspy](https://github.com/speedyapply/JobSpy)) for matching postings, scores each one against your resume, and lets you browse, open, and track applications from a local dashboard.
+
+Everything runs locally: no accounts, no hosted backend — your resume and job list stay on your machine.
 
 ## Features
 
-- 🎨 **Beautiful UI** - Modern, responsive design
-- 🔍 **Search & Filter** - Find jobs by title, company, or location
-- 🌐 **Open in Browser** - Click to open job URLs directly
-- 📊 **Statistics** - View job counts and data
-- 📱 **Mobile Friendly** - Works on all devices
-- ⚡ **Real-time** - Live data from your CSV file
+- 📄 **Any resume** — drop in a `.pdf` or `.docx`, no manual setup
+- 🤖 **AI-derived search** — Claude infers target roles, skills, seniority, and location from the resume
+- 🌐 **Multi-site scraping** — toggle LinkedIn / Indeed / Glassdoor / ZipRecruiter / Google Jobs per search
+- 🎯 **Match scoring** — jobs are ranked by keyword overlap with your resume's skills
+- 📊 **Local dashboard** — search, open job URLs, mark applied, all from the browser
+- 🔒 **Local-only** — no accounts, no server-side storage beyond your own `jobs.csv` / `resumes/`
 
 ## Quick Start
 
-### 1. First, scrape some jobs:
+### 1. Install dependencies
 ```bash
-python3 main.py
-```
-
-### 2. Start the web app:
-```bash
-python3 run_web_app.py
-```
-
-### 3. Open your browser:
-Go to: http://localhost:5001
-
-## Manual Setup
-
-If you prefer to install dependencies manually:
-
-```bash
-# Install requirements
 pip3 install -r requirements_web.txt
+```
 
-# Run the app
+### 2. Add your Anthropic API key
+Copy `.env.example` to `.env` and fill in a key from [console.anthropic.com](https://console.anthropic.com/):
+```bash
+cp .env.example .env
+```
+
+### 3. Start the web app
+```bash
 python3 app.py
 ```
+Then open [http://localhost:5001](http://localhost:5001), upload a resume, pick which job sites to search, and click **Find Jobs**.
 
-## Features Overview
+### Command-line alternative
+You can also run a search without the GUI:
+```bash
+python3 main.py --resume /path/to/resume.pdf --sites linkedin,indeed
+```
+Run `python3 main.py --help` for all options. This is also what a Claude Code session in this repo will run if you ask it to "find me jobs" — see `.claude/skills/job-search/SKILL.md`.
 
-### 🏠 Main Dashboard
-- View all scraped jobs in beautiful cards
-- See total job count and statistics
-- Search through jobs in real-time
+## How it works
 
-### 🔍 Search Functionality
-- Type in the search box to filter jobs
-- Searches through title, company, and location
-- Real-time filtering as you type
-
-### 🌐 Browser Integration
-- **Open Individual Jobs**: Click "Open Job" on any job card
-- **Open All Jobs**: Use "Open All Jobs" button to open all URLs
-- **Copy Job Info**: Copy job details to clipboard
-
-### 📊 Job Cards Display
-Each job card shows:
-- Job title and company
-- Location
-- All available job details
-- Action buttons for opening URLs
-
-### 🎨 Responsive Design
-- Works on desktop, tablet, and mobile
-- Beautiful gradient backgrounds
-- Smooth animations and hover effects
-- Professional LinkedIn-inspired styling
+1. **Upload** — `resume_parser.py` extracts text from the PDF/DOCX and asks Claude to return structured search terms, skills, seniority, and location.
+2. **Scrape** — `main.py` searches the selected job sites via `jobspy`, deduplicates against jobs already in `jobs.csv`, and preserves your `applied` status on existing entries.
+3. **Score** — each job gets a local `match_score` (0-100) based on skill/title overlap with your resume — no extra API calls needed.
+4. **Browse** — `app.py` serves the dashboard, sorted by match score, with actions to open a job, open all jobs, or mark applied/unapplied.
 
 ## API Endpoints
 
-The web app also provides API endpoints:
-
-- `GET /` - Main dashboard
-- `GET /open_job/<index>` - Open specific job URL
-- `GET /open_all` - Open all job URLs
-- `GET /refresh` - Refresh data
-- `GET /stats` - Get job statistics
+- `GET /` - Dashboard
+- `POST /scan` - Upload a resume + site selection, starts a background search
+- `GET /scan/status` - Poll the status of the running search
+- `GET /open_job/<index>` - Open a specific job URL
+- `GET /open_all` - Open all unapplied job URLs
+- `POST /mark_applied/<index>` / `POST /unmark_applied/<index>`
+- `GET /stats` - Basic job count/column info
 
 ## Troubleshooting
 
-### No Jobs Found
-- Make sure you've run `python3 main.py` first
-- Check that `jobs.csv` exists in the same directory
-- Verify the CSV has job data
-
-### Port Already in Use
-- The app runs on port 5000 by default
-- If port 5000 is busy, modify `app.py` to use a different port
-- Or kill the process using port 5000
-
-### Browser Not Opening URLs
-- Make sure your browser allows pop-ups
-- Check that the job URLs are valid
-- Some URLs might require LinkedIn login
-
-## Customization
-
-### Styling
-- Edit `templates/index.html` to modify the appearance
-- CSS is included in the HTML file for easy customization
-- Colors, fonts, and layout can be adjusted
-
-### Functionality
-- Modify `app.py` to add new features
-- Add new API endpoints as needed
-- Customize the job display format
+- **"ANTHROPIC_API_KEY is not set"** — copy `.env.example` to `.env` and add a key.
+- **No jobs found** — some sites rate-limit or block scraping intermittently; try fewer sites or re-run.
+- **Port already in use** — the app runs on port 5001; change it in `app.py`'s `app.run(...)` call if needed.
 
 ## File Structure
 
 ```
 Webscraper/
-├── app.py                 # Flask web application
-├── main.py               # Job scraper script
-├── jobs.csv              # Scraped job data
+├── app.py                       # Flask web app (upload, scan, dashboard)
+├── main.py                      # Scraping/merging/scoring logic + CLI
+├── resume_parser.py             # PDF/DOCX text extraction + Claude extraction
+├── jobs.csv                     # Scraped/tracked job data
+├── resumes/                     # Uploaded resumes (gitignored)
 ├── templates/
-│   └── index.html        # Web interface template
-├── requirements_web.txt  # Web app dependencies
-├── run_web_app.py        # Easy startup script
-└── README_web.md         # This file
+│   └── index.html               # Web dashboard
+├── .claude/skills/job-search/   # Lets Claude Code run searches in the background
+├── requirements_web.txt         # Dependencies
+└── .env.example                 # ANTHROPIC_API_KEY template
 ```
 
 ## Security Notes
 
-- The web app runs on localhost by default
-- No authentication is implemented (local use only)
+- Runs on localhost only, no authentication (single local user by design)
+- Uploaded resumes are stored under `resumes/` (gitignored) — delete them manually if you don't want them kept
 - Job URLs are opened in your default browser
-- All data is stored locally in CSV files
-
-## Next Steps
-
-1. **Run the scraper** to get job data
-2. **Start the web app** to view your jobs
-3. **Use the interface** to browse and open job URLs
-4. **Customize** the styling and functionality as needed
-
-Enjoy your beautiful job viewing experience! 🎉

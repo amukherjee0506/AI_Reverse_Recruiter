@@ -8,25 +8,23 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            --secondary-gradient: linear-gradient(135deg, #0f3460 0%, #533483 100%);
-            --success-gradient: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
-            --warning-gradient: linear-gradient(135deg, #5a4a2a 0%, #3d2f1a 100%);
-            --dark-gradient: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
-            --glass-bg: rgba(13, 17, 23, 0.8);
-            --glass-border: rgba(33, 38, 45, 0.6);
-            --shadow-light: 0 8px 32px rgba(0, 0, 0, 0.4);
-            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.6);
-            --text-primary: #c9d1d9;
-            --text-secondary: #8b949e;
-            --text-light: #f0f6fc;
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-tertiary: #21262d;
-            --accent-blue: #58a6ff;
-            --accent-green: #3fb950;
-            --accent-orange: #d29922;
-            --accent-red: #f85149;
+            --primary-gradient: linear-gradient(135deg, #d9b98a 0%, #b98a4c 100%);
+            --success-gradient: linear-gradient(135deg, #b7cfab 0%, #7fa370 100%);
+            --warning-gradient: linear-gradient(135deg, #e8b98a 0%, #cf8a4a 100%);
+            --glass-bg: rgba(253, 248, 242, 0.88);
+            --glass-border: rgba(166, 124, 66, 0.22);
+            --shadow-light: 0 8px 24px rgba(166, 124, 66, 0.14);
+            --shadow-heavy: 0 20px 45px rgba(166, 124, 66, 0.2);
+            --text-primary: #6b5744;
+            --text-secondary: #a4907a;
+            --text-light: #4a3728;
+            --bg-primary: #f8f2e9;
+            --bg-secondary: #fdf8f2;
+            --bg-tertiary: #f2e6d3;
+            --accent-blue: #a6743a;
+            --accent-green: #5f8760;
+            --accent-orange: #c17d33;
+            --accent-red: #b25d4b;
         }
         
         * {
@@ -52,10 +50,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(88, 166, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(63, 185, 80, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(210, 153, 34, 0.05) 0%, transparent 50%);
+            background:
+                radial-gradient(circle at 20% 80%, rgba(166, 124, 66, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(95, 135, 96, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(178, 93, 75, 0.08) 0%, transparent 50%);
             z-index: -1;
             animation: backgroundShift 20s ease-in-out infinite;
         }
@@ -72,7 +70,7 @@
             margin: 0 auto;
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
-            border-radius: 12px;
+            border-radius: 24px;
             box-shadow: var(--shadow-heavy);
             overflow: hidden;
             border: 1px solid var(--glass-border);
@@ -117,7 +115,7 @@
         .btn {
             padding: 14px 28px;
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             cursor: pointer;
             font-size: 15px;
             font-weight: 600;
@@ -130,9 +128,8 @@
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        
+
         .btn::before {
             content: '';
             position: absolute;
@@ -140,45 +137,48 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
             transition: left 0.5s;
         }
-        
+
         .btn:hover::before {
             left: 100%;
         }
-        
+
         .btn-primary {
-            background: var(--primary-gradient);
-            color: white;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #f3e6d1 0%, #e8d1ab 100%);
+            color: #7a5322;
+            box-shadow: 0 4px 15px rgba(166, 116, 58, 0.2);
+            border: 1px solid rgba(166, 116, 58, 0.3);
         }
-        
+
         .btn-primary:hover {
             transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 25px rgba(166, 116, 58, 0.3);
         }
-        
+
         .btn-success {
-            background: var(--success-gradient);
-            color: white;
-            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+            background: linear-gradient(135deg, #e4efdd 0%, #cde3c0 100%);
+            color: #3f6035;
+            box-shadow: 0 4px 15px rgba(95, 135, 96, 0.2);
+            border: 1px solid rgba(95, 135, 96, 0.3);
         }
-        
+
         .btn-success:hover {
             transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+            box-shadow: 0 8px 25px rgba(95, 135, 96, 0.3);
         }
-        
+
         .btn-warning {
-            background: var(--warning-gradient);
-            color: white;
-            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
+            background: linear-gradient(135deg, #f6e2cc 0%, #edc99e 100%);
+            color: #8a5220;
+            box-shadow: 0 4px 15px rgba(193, 125, 51, 0.2);
+            border: 1px solid rgba(193, 125, 51, 0.3);
         }
-        
+
         .btn-warning:hover {
             transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+            box-shadow: 0 8px 25px rgba(193, 125, 51, 0.3);
         }
         
         .search-box {
@@ -186,7 +186,7 @@
             min-width: 250px;
             padding: 16px 20px;
             border: 2px solid var(--glass-border);
-            border-radius: 8px;
+            border-radius: 14px;
             font-size: 16px;
             transition: all 0.3s ease;
             background: var(--bg-tertiary);
@@ -194,11 +194,11 @@
             position: relative;
             color: var(--text-primary);
         }
-        
+
         .search-box:focus {
             outline: none;
             border-color: var(--accent-blue);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(166, 124, 66, 0.15);
             transform: scale(1.02);
         }
         
@@ -207,6 +207,146 @@
             font-weight: 400;
         }
         
+        .setup-panel {
+            padding: 30px 25px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .setup-panel h2 {
+            color: var(--text-light);
+            font-size: 1.4em;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setup-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .dropzone {
+            border: 2px dashed var(--glass-border);
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            background: var(--bg-tertiary);
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            background: rgba(166, 124, 66, 0.08);
+        }
+
+        .dropzone i {
+            font-size: 1.8em;
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent-blue);
+        }
+
+        .dropzone.has-file {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .site-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .site-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9em;
+            user-select: none;
+        }
+
+        .site-toggle input {
+            accent-color: var(--accent-blue);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .number-input {
+            width: 160px;
+            padding: 16px 20px;
+            border: 2px solid var(--glass-border);
+            border-radius: 14px;
+            font-size: 15px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .scan-progress {
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(166, 124, 66, 0.1);
+            border: 1px solid rgba(166, 124, 66, 0.3);
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scan-progress.error {
+            background: rgba(178, 93, 75, 0.1);
+            border-color: rgba(178, 93, 75, 0.3);
+            color: var(--accent-red);
+        }
+
+        .match-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85em;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .match-high {
+            background: rgba(95, 135, 96, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(95, 135, 96, 0.3);
+        }
+
+        .match-mid {
+            background: rgba(193, 125, 51, 0.15);
+            color: var(--accent-orange);
+            border: 1px solid rgba(193, 125, 51, 0.3);
+        }
+
+        .match-low {
+            background: rgba(164, 144, 122, 0.15);
+            color: var(--text-secondary);
+            border: 1px solid rgba(164, 144, 122, 0.3);
+        }
+
         .jobs-container {
             padding: 30px 25px;
             background: var(--bg-primary);
@@ -216,7 +356,7 @@
             background: var(--bg-secondary);
             backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
-            border-radius: 8px;
+            border-radius: 18px;
             padding: 30px;
             margin-bottom: 25px;
             box-shadow: var(--shadow-light);
@@ -244,7 +384,7 @@
         
         .job-card:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 20px 40px rgba(166, 124, 66, 0.25);
             border-color: var(--accent-blue);
         }
         
@@ -313,13 +453,13 @@
             font-weight: 500;
             color: var(--accent-green);
             margin-bottom: 8px;
-            background: rgba(63, 185, 80, 0.1);
+            background: rgba(95, 135, 96, 0.1);
             padding: 4px 8px;
-            border-radius: 4px;
+            border-radius: 8px;
             display: inline-block;
-            border: 1px solid rgba(63, 185, 80, 0.2);
+            border: 1px solid rgba(95, 135, 96, 0.2);
         }
-        
+
         .job-url {
             font-size: 0.9em;
             color: var(--accent-blue);
@@ -327,22 +467,22 @@
             margin-bottom: 8px;
             word-break: break-all;
             font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
-            background: rgba(88, 166, 255, 0.1);
+            background: rgba(166, 124, 66, 0.1);
             padding: 4px 8px;
-            border-radius: 4px;
+            border-radius: 8px;
             display: inline-block;
-            border: 1px solid rgba(88, 166, 255, 0.2);
+            border: 1px solid rgba(166, 124, 66, 0.2);
         }
-        
+
         .job-date {
             color: var(--text-secondary);
             font-size: 0.9em;
             font-weight: 500;
-            background: rgba(139, 148, 158, 0.1);
+            background: rgba(164, 144, 122, 0.12);
             padding: 4px 8px;
-            border-radius: 4px;
+            border-radius: 8px;
             display: inline-block;
-            border: 1px solid rgba(139, 148, 158, 0.2);
+            border: 1px solid rgba(164, 144, 122, 0.25);
         }
         
         .job-actions {
@@ -370,13 +510,13 @@
         
         .job-detail-label {
             font-weight: 600;
-            color: #495057;
+            color: var(--text-primary);
             min-width: 120px;
             margin-right: 10px;
         }
-        
+
         .job-detail-value {
-            color: #6c757d;
+            color: var(--text-secondary);
             flex: 1;
         }
         
@@ -401,18 +541,18 @@
         .alert {
             padding: 15px 20px;
             margin: 20px;
-            border-radius: 8px;
+            border-radius: 12px;
             border-left: 4px solid;
         }
-        
+
         .alert-info {
-            background: rgba(88, 166, 255, 0.1);
+            background: rgba(166, 124, 66, 0.1);
             border-color: var(--accent-blue);
             color: var(--accent-blue);
         }
-        
+
         .alert-warning {
-            background: rgba(210, 153, 34, 0.1);
+            background: rgba(193, 125, 51, 0.1);
             border-color: var(--accent-orange);
             color: var(--accent-orange);
         }
@@ -443,6 +583,38 @@
 </head>
 <body>
     <div class="container">
+        <div class="setup-panel">
+            <h2><i class="fas fa-robot"></i> AI Job Search</h2>
+            <p class="setup-subtitle">Upload your resume — Claude figures out what roles to search for and scores every job against your skills.</p>
+            <form id="scanForm">
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="resumeInput" name="resume" accept=".pdf,.docx" hidden>
+                    <i class="fas fa-file-arrow-up"></i>
+                    <span id="dropzoneText">Drop your resume here or click to browse (.pdf or .docx)</span>
+                </div>
+                <div class="site-toggles">
+                    {% for site in all_sites %}
+                    <label class="site-toggle">
+                        <input type="checkbox" name="sites" value="{{ site }}" {% if site in default_sites %}checked{% endif %}>
+                        <span>{{ site.replace('_', ' ')|title }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <div class="form-row">
+                    <input type="text" id="locationInput" class="search-box" placeholder="📍 Location override (optional — uses resume location by default)">
+                    <input type="number" id="targetCountInput" class="number-input" min="5" max="50" value="15" title="Number of new jobs to find">
+                    <button type="submit" class="btn btn-primary" id="scanButton">
+                        <i class="fas fa-magnifying-glass"></i>
+                        Find Jobs
+                    </button>
+                </div>
+            </form>
+            <div id="scanProgress" class="scan-progress" style="display:none;">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span id="scanProgressText"></span>
+            </div>
+        </div>
+
         {% if message %}
         <div class="alert alert-info">
             {{ message }}
@@ -472,6 +644,11 @@
             <div class="job-card" data-index="{{ loop.index0 }}">
                 <div class="job-header">
                     <div>
+                        {% if job.get('match_score') is not none %}
+                        <div class="match-badge match-{{ 'high' if job.get('match_score', 0) >= 60 else ('mid' if job.get('match_score', 0) >= 30 else 'low') }}">
+                            <i class="fas fa-bullseye"></i> {{ job.get('match_score', 0)|int }}% match
+                        </div>
+                        {% endif %}
                         <div class="job-title">{{ job.get('title', 'No Title') }}</div>
                         <div class="job-site">{{ job.get('site_name', 'LinkedIn') }}</div>
                         <div class="job-location">{{ job.get('location', 'Location Unknown') }}</div>
@@ -498,7 +675,7 @@
         </div>
         {% else %}
         <div class="no-jobs">
-            <i class="fas fa-search" style="font-size: 4em; color: #bdc3c7; margin-bottom: 20px;"></i>
+            <i class="fas fa-search" style="font-size: 4em; color: #d4c3ac; margin-bottom: 20px;"></i>
             <h3>No Jobs Found</h3>
             <p>Run the job scraper first to populate the database.</p>
             <button onclick="refreshData()" class="btn btn-primary">
@@ -663,8 +840,7 @@
                     top: 20px;
                     right: 20px;
                     padding: 15px 20px;
-                    border-radius: 12px;
-                    color: white;
+                    border-radius: 14px;
                     font-weight: 500;
                     display: flex;
                     align-items: center;
@@ -672,19 +848,22 @@
                     z-index: 1000;
                     animation: slideInRight 0.3s ease-out;
                     backdrop-filter: blur(10px);
-                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                    box-shadow: 0 8px 32px rgba(166, 124, 66, 0.18);
                 }
                 .notification-success {
-                    background: linear-gradient(135deg, #2d5a27 0%, #1e3a1a 100%);
+                    background: linear-gradient(135deg, #e4efdd 0%, #cde3c0 100%);
                     border: 1px solid var(--accent-green);
+                    color: #3f6035;
                 }
                 .notification-error {
-                    background: linear-gradient(135deg, #5a2a2a 0%, #3d1a1a 100%);
+                    background: linear-gradient(135deg, #f5ded9 0%, #edc3ba 100%);
                     border: 1px solid var(--accent-red);
+                    color: #8a4433;
                 }
                 .notification-info {
-                    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                    background: linear-gradient(135deg, #f3e6d1 0%, #e8d1ab 100%);
                     border: 1px solid var(--accent-blue);
+                    color: #7a5322;
                 }
                 @keyframes slideInRight {
                     from { transform: translateX(100%); opacity: 0; }
@@ -713,6 +892,127 @@
         function exportCSV() {
             alert('CSV export functionality would be implemented here');
         }
+
+        // Resume upload + scan
+        const dropzone = document.getElementById('dropzone');
+        const dropzoneText = document.getElementById('dropzoneText');
+        const resumeInput = document.getElementById('resumeInput');
+        const scanForm = document.getElementById('scanForm');
+        const scanButton = document.getElementById('scanButton');
+        const scanProgress = document.getElementById('scanProgress');
+        const scanProgressText = document.getElementById('scanProgressText');
+
+        let pollTimer = null;
+
+        dropzone.addEventListener('click', () => resumeInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                resumeInput.files = e.dataTransfer.files;
+                updateDropzoneLabel();
+            }
+        });
+        resumeInput.addEventListener('change', updateDropzoneLabel);
+
+        function updateDropzoneLabel() {
+            if (resumeInput.files.length) {
+                dropzoneText.textContent = resumeInput.files[0].name;
+                dropzone.classList.add('has-file');
+            } else {
+                dropzoneText.textContent = 'Drop your resume here or click to browse (.pdf or .docx)';
+                dropzone.classList.remove('has-file');
+            }
+        }
+
+        function setScanUI(running, message, isError) {
+            scanButton.disabled = running;
+            dropzone.style.pointerEvents = running ? 'none' : 'auto';
+            if (message) {
+                scanProgress.style.display = 'flex';
+                scanProgress.classList.toggle('error', !!isError);
+                scanProgressText.textContent = message;
+                const icon = scanProgress.querySelector('i');
+                icon.className = isError ? 'fas fa-triangle-exclamation' : 'fas fa-spinner fa-spin';
+            } else {
+                scanProgress.style.display = 'none';
+            }
+        }
+
+        function pollScanStatus() {
+            pollTimer = setInterval(() => {
+                fetch('/scan/status')
+                    .then((r) => r.json())
+                    .then((data) => {
+                        if (data.status === 'running') {
+                            setScanUI(true, data.message, false);
+                        } else if (data.status === 'done') {
+                            clearInterval(pollTimer);
+                            setScanUI(false, data.message, false);
+                            showNotification(data.message, 'success');
+                            setTimeout(() => window.location.reload(), 1200);
+                        } else if (data.status === 'error') {
+                            clearInterval(pollTimer);
+                            setScanUI(false, data.error || 'Scan failed', true);
+                            showNotification('Scan failed: ' + (data.error || 'unknown error'), 'error');
+                        }
+                    })
+                    .catch(() => clearInterval(pollTimer));
+            }, 1500);
+        }
+
+        scanForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!resumeInput.files.length) {
+                showNotification('Please choose a resume file first', 'error');
+                return;
+            }
+
+            const sites = Array.from(document.querySelectorAll('.site-toggle input:checked')).map((el) => el.value);
+            if (!sites.length) {
+                showNotification('Select at least one job site', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('resume', resumeInput.files[0]);
+            formData.append('sites', sites.join(','));
+            formData.append('location', document.getElementById('locationInput').value);
+            formData.append('target_count', document.getElementById('targetCountInput').value);
+
+            setScanUI(true, 'Uploading resume...', false);
+
+            fetch('/scan', { method: 'POST', body: formData })
+                .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+                .then(({ ok, data }) => {
+                    if (!ok) {
+                        setScanUI(false, data.error, true);
+                        showNotification(data.error, 'error');
+                        return;
+                    }
+                    pollScanStatus();
+                })
+                .catch((err) => {
+                    setScanUI(false, 'Failed to start scan', true);
+                    showNotification('Failed to start scan', 'error');
+                });
+        });
+
+        // Resume polling on load if a scan was already in progress
+        fetch('/scan/status')
+            .then((r) => r.json())
+            .then((data) => {
+                if (data.status === 'running') {
+                    setScanUI(true, data.message, false);
+                    pollScanStatus();
+                }
+            })
+            .catch(() => {});
     </script>
 </body>
 </html>
